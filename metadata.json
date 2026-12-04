@@ -1,0 +1,6 @@
+{
+  "name": "La Máquina de Schwoz",
+  "description": "Videojuego educativo en HTML5 para tablet horizontal donde los niños de primero de Primaria practican los números del 1 al 100 ayudando a Schwoz a llenar su bóveda y deteniendo a Frankini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

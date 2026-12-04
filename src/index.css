@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Fredoka', 'Nunito', 'Comic Sans MS', system-ui, -apple-system, sans-serif;
+  background-color: #0b162c;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== GAME ANIMATIONS ==================== */
+@keyframes schwozJump {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  20% { transform: translateY(4px) scale(1.08, 0.92); }
+  50% { transform: translateY(-28px) scale(0.94, 1.08); }
+  80% { transform: translateY(2px) scale(1.05, 0.95); }
+}
+
+@keyframes schwozGrumble {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-8px) rotate(-5deg); }
+  40% { transform: translateX(8px) rotate(5deg); }
+  60% { transform: translateX(-6px) rotate(-3deg); }
+  80% { transform: translateX(6px) rotate(3deg); }
+}
+
+@keyframes schwozIdle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes numberFlash {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.14); opacity: 0.35; }
+}
+
+@keyframes shakeCanvas {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-12px); }
+  40% { transform: translateX(12px); }
+  60% { transform: translateX(-8px); }
+  80% { transform: translateX(8px); }
+}
+
+@keyframes moneyFall {
+  0% {
+    transform: translateY(-30px) rotate(0deg) scale(0.9);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(72vh) rotate(320deg) scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+@keyframes frankiniLaugh {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-7px) rotate(3deg); }
+}
+
+@keyframes electroZap {
+  0%, 100% { transform: translate(0, 0) scale(1); filter: brightness(1); }
+  20% { transform: translate(-6px, -4px) scale(1.06); filter: brightness(2.6) contrast(1.8); }
+  40% { transform: translate(6px, 3px) scale(0.96); filter: brightness(0.4) invert(1); }
+  60% { transform: translate(-5px, 4px) scale(1.04); filter: brightness(2.8); }
+  80% { transform: translate(5px, -3px) scale(0.98); filter: brightness(0.5) invert(1); }
+}
+
+@keyframes boltFlash {
+  0%, 100% { opacity: 0.2; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes leverHintPulse {
+  0%, 100% { transform: translateY(0); opacity: 0.85; }
+  50% { transform: translateY(10px); opacity: 1; }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.6); opacity: 0; }
+  75% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ==================== CINEMATIC ANIMATIONS ==================== */
+@keyframes waveDrift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-28px); }
+}
+
+@keyframes billToss {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  50% { transform: translate(65px, -75px) rotate(180deg); opacity: 1; }
+  100% { transform: translate(130px, 10px) rotate(360deg); opacity: 0.85; }
+}
+
+@keyframes billTossReverse {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  50% { transform: translate(-65px, -80px) rotate(-180deg); opacity: 1; }
+  100% { transform: translate(-130px, 12px) rotate(-360deg); opacity: 0.85; }
+}
+
+@keyframes bubbleRise {
+  0% { transform: translateY(0) scale(0.5); opacity: 0.1; }
+  30% { opacity: 0.9; }
+  100% { transform: translateY(-130px) scale(1.25); opacity: 0; }
+}
+
+@keyframes steamFloat {
+  0% { transform: translateY(0) scaleX(1); opacity: 0; }
+  40% { opacity: 0.45; }
+  100% { transform: translateY(-90px) scaleX(1.3); opacity: 0; }
+}
+
+@keyframes carDriveOff {
+  0% { transform: translateX(0); }
+  15% { transform: translateX(-18px) rotate(-1deg); }
+  100% { transform: translateX(130vw) rotate(-2deg); }
+}
+
+@keyframes billTrail {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translate(-180px, -65px) rotate(-420deg) scale(0.7); opacity: 0; }
+}
+
+@keyframes confettiDrop {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(680deg); opacity: 0.85; }
+}
+
+@keyframes hammockSway {
+  0%, 100% { transform: rotate(-3.5deg); }
+  50% { transform: rotate(3.5deg); }
+}
+
+@keyframes walkBob {
+  0%, 100% { transform: translateY(0px) rotate(-2deg); }
+  50% { transform: translateY(-9px) rotate(2deg); }
+}
+
+@keyframes robeToss {
+  0% { transform: translate(0, -40px) rotate(0deg) scale(0.95); opacity: 0.9; }
+  45% { transform: translate(-45px, -70px) rotate(-28deg) scale(1.04); opacity: 1; }
+  100% { transform: translate(-85px, 16px) rotate(-14deg) scale(1); opacity: 1; }
+}
+
+@keyframes climbIntoTub {
+  0% { transform: translate(-40px, 24px) rotate(-8deg); opacity: 1; }
+  45% { transform: translate(12px, -36px) rotate(6deg); opacity: 1; }
+  100% { transform: translate(62px, 18px) rotate(12deg); opacity: 1; }
+}
+
+@keyframes splashBurst {
+  0% { transform: scale(0.3) translateY(18px); opacity: 0; }
+  35% { transform: scale(1.15) translateY(-10px); opacity: 1; }
+  100% { transform: scale(1.35) translateY(-24px); opacity: 0; }
+}
+
+.anim-schwoz-jump { animation: schwozJump 0.55s ease-in-out infinite; }
+.anim-schwoz-grumble { animation: schwozGrumble 0.42s ease-in-out 2; }
+.anim-schwoz-idle { animation: schwozIdle 2.4s ease-in-out infinite; }
+.anim-number-flash { animation: numberFlash 0.55s ease-in-out infinite; }
+.anim-shake-canvas { animation: shakeCanvas 0.42s ease-in-out; }
+.anim-frankini-laugh { animation: frankiniLaugh 0.48s ease-in-out infinite; }
+.anim-electro-zap { animation: electroZap 0.24s linear infinite; }
+.anim-bolt-flash { animation: boltFlash 0.18s linear infinite; }
+.anim-lever-hint { animation: leverHintPulse 1.1s ease-in-out infinite; }
+.anim-pop-in { animation: popIn 0.36s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+.anim-wave { animation: waveDrift 4s ease-in-out infinite; }
+.anim-bill-toss { animation: billToss 1.8s ease-in-out infinite; }
+.anim-bill-toss-rev { animation: billTossReverse 2.0s ease-in-out infinite; }
+.anim-bubble-rise { animation: bubbleRise 2.2s ease-out infinite; }
+.anim-steam { animation: steamFloat 3s ease-out infinite; }
+.anim-car-zoom { animation: carDriveOff 1.8s cubic-bezier(0.55, 0.05, 0.85, 0.25) forwards; }
+.anim-bill-trail { animation: billTrail 1.4s ease-out forwards; }
+.anim-hammock-sway { transform-origin: top center; animation: hammockSway 2.8s ease-in-out infinite; }
+.anim-walk-bob { animation: walkBob 0.42s ease-in-out infinite; }
+.anim-robe-toss { animation: robeToss 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.anim-climb-tub { animation: climbIntoTub 1.35s ease-in-out forwards; }
+.anim-splash-burst { animation: splashBurst 0.85s ease-out forwards; }
+
+/* Crisp horizontal masonry brick wall texture */
+.brick-wall {
+  background-color: #451a03;
+  background-image:
+    linear-gradient(90deg, transparent 0px, transparent 15px, #451a03 15px, #451a03 18px, transparent 18px),
+    linear-gradient(90deg, transparent 0px, transparent 33px, #451a03 33px, #451a03 36px, transparent 36px),
+    repeating-linear-gradient(
+      180deg,
+      #b45309 0px,
+      #b45309 12px,
+      #451a03 12px,
+      #451a03 15px,
+      #9a3412 15px,
+      #9a3412 27px,
+      #451a03 27px,
+      #451a03 30px
+    );
+  background-size: 36px 30px, 36px 30px, 100% 30px;
+  background-position: 0 0, 18px 15px, 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
