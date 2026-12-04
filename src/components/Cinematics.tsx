@@ -1,15 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import type { CinematicType } from '../game/types';
 import { CapitanManCharacter, HenryDangerCharacter, SchwozCharacter } from './Characters';
+import CARIBBEAN_BG from '../assets/images/cinematic_caribbean_bg_1796410427912.jpg';
+import SPA_BG from '../assets/images/cinematic_spa_bg_1796410429183.jpg';
+import COASTAL_ROAD_BG from '../assets/images/cinematic_coastal_road_bg_1796410430492.jpg';
 
 interface CinematicsProps {
   type: CinematicType;
   onContinue: () => void;
 }
-
-const CARIBBEAN_BG = '/src/assets/images/cinematic_caribbean_bg_1796410427912.jpg';
-const SPA_BG = '/src/assets/images/cinematic_spa_bg_1796410429183.jpg';
-const COASTAL_ROAD_BG = '/src/assets/images/cinematic_coastal_road_bg_1796410430492.jpg';
 
 const CONFETTI = Array.from({ length: 36 }, (_, i) => ({
   id: i,
